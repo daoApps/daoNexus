@@ -1,0 +1,136 @@
+import {
+  MessageSquare,
+  Settings,
+  Shield,
+  TrendingUp,
+  Target,
+  Heart,
+  Sparkles,
+  Clock,
+  QrCode,
+} from 'lucide-react'
+import type { AppConfig, AppCategoryConfig } from '@/types/app'
+
+export const appCategories: AppCategoryConfig[] = [
+  {
+    id: 'community',
+    name: 'Community',
+    nameZh: '社区交流',
+    description: '连接用户，分享知识',
+  },
+  {
+    id: 'productivity',
+    name: 'Productivity',
+    nameZh: '效率工具',
+    description: '提升效率，追踪成长',
+  },
+  {
+    id: 'tools',
+    name: 'Tools',
+    nameZh: '实用工具',
+    description: '便捷工具，简化生活',
+  },
+  {
+    id: 'admin',
+    name: 'Admin',
+    nameZh: '系统管理',
+    description: '系统配置，权限管理',
+  },
+]
+
+export const apps: AppConfig[] = [
+  {
+    id: 'forum',
+    name: 'Nexus Forum',
+    nameZh: '知识社区',
+    description: '现代社区论坛，讨论、提问、分享知识',
+    icon: MessageSquare,
+    path: '/forum',
+    color: 'from-purple-500 to-indigo-600',
+    category: 'community',
+  },
+  {
+    id: 'xinyu',
+    name: 'Xinyu',
+    nameZh: '心语互动',
+    description: '话题互动，惊喜分享，游戏化响应',
+    icon: Sparkles,
+    path: '/xinyu',
+    color: 'from-pink-500 to-rose-600',
+    category: 'community',
+  },
+  {
+    id: 'growth-tracker',
+    name: 'Growth Tracker',
+    nameZh: '成长追踪器',
+    description: '目标设定，成就系统，数据分析',
+    icon: TrendingUp,
+    path: '/growth',
+    color: 'from-emerald-500 to-teal-600',
+    category: 'productivity',
+  },
+  {
+    id: 'habit-tracker',
+    name: 'Habit Tracker',
+    nameZh: '习惯追踪器',
+    description: '习惯打卡，日历统计，进度追踪',
+    icon: Target,
+    path: '/habit',
+    color: 'from-blue-500 to-cyan-600',
+    category: 'productivity',
+  },
+  {
+    id: 'moodflow',
+    name: 'MoodFlow',
+    nameZh: '情绪流动',
+    description: '情绪记录，日记撰写，洞察分析',
+    icon: Heart,
+    path: '/moodflow',
+    color: 'from-rose-500 to-pink-600',
+    category: 'productivity',
+  },
+  {
+    id: 'time-capsule',
+    name: 'Time Capsule',
+    nameZh: '时光胶囊',
+    description: '胶囊创建，内容存档，时间解锁',
+    icon: Clock,
+    path: '/capsule',
+    color: 'from-amber-500 to-orange-600',
+    category: 'tools',
+  },
+  {
+    id: 'qrcode-studio',
+    name: 'QRCode Studio',
+    nameZh: '二维码工作室',
+    description: '批量生成，样式定制，数据导出',
+    icon: QrCode,
+    path: '/qrcode',
+    color: 'from-slate-500 to-gray-600',
+    category: 'tools',
+  },
+  {
+    id: 'config-center',
+    name: 'Config Center',
+    nameZh: '配置中心',
+    description: '配置管理，版本管理，审计日志',
+    icon: Settings,
+    path: '/config',
+    color: 'from-indigo-500 to-violet-600',
+    category: 'admin',
+  },
+  {
+    id: 'oauth-admin',
+    name: 'OAuth Admin',
+    nameZh: 'OAuth管理后台',
+    description: '连接管理，活动监控，权限控制',
+    icon: Shield,
+    path: '/oauth',
+    color: 'from-red-500 to-orange-600',
+    category: 'admin',
+  },
+]
+
+export const getAppsByCategory = (category: string): AppConfig[] => {
+  return apps.filter(app => app.category === category)
+}
